@@ -1,0 +1,162 @@
+{
+  "studio_name": "Moon Studio",
+  "studio_tagline": "AI Film & Music Releases",
+  "settings": {
+    "max_posts_per_channel": 3,
+    "seed_on_first_run": true,
+    "enable_shorts_detection": true,
+    "ai_captions": true
+  },
+  "channels": [
+    {
+      "name": "Blender Studio",
+      "source": "https://www.youtube.com/@BlenderStudio",
+      "channel_id": "UCz75RVbH8q2jdBJ4SnwuZZQ",
+      "category": "Short Film",
+      "color": "#f59e0b",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "Open-source animated shorts and production breakdowns."
+    },
+    {
+      "name": "Omeleto",
+      "source": "https://www.youtube.com/@Omeleto",
+      "channel_id": "UCTMt7iMWa7jy0fNXIktwyLA",
+      "category": "Cinema",
+      "color": "#8b5cf6",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "Award-winning short films."
+    },
+    {
+      "name": "DUST",
+      "source": "https://www.youtube.com/@watchdust",
+      "channel_id": "UC7sDT8jZ76VLV1u__krUutA",
+      "category": "Sci-Fi Film",
+      "color": "#38bdf8",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "Sci-fi short films and future worlds."
+    },
+    {
+      "name": "ALTER",
+      "source": "https://www.youtube.com/@WatchALTER",
+      "channel_id": "UCMOB6uDg7e-h8OuCw8dK2_Q",
+      "category": "Horror Short",
+      "color": "#ef4444",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "Curated horror and thriller short films."
+    },
+    {
+      "name": "The CGBros",
+      "source": "https://www.youtube.com/@TheCGBros",
+      "channel_id": "UC-1rx8j9Ggp8mp4uD0ZdEIA",
+      "category": "CGI / VFX",
+      "color": "#f97316",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "CGI animated short films and VFX reels."
+    },
+    {
+      "name": "Runway",
+      "source": "https://www.youtube.com/@RunwayML",
+      "channel_id": "UCUBqu_z5uP0AZhYtuyFZB3g",
+      "category": "AI Film",
+      "color": "#a855f7",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "AI filmmaking tools, showcases, and releases."
+    },
+    {
+      "name": "Corridor Crew",
+      "source": "https://www.youtube.com/@CorridorCrew",
+      "channel_id": "UCSpFnDQr88xCZ80N-X7t0nQ",
+      "category": "VFX & BTS",
+      "color": "#eab308",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "VFX breakdowns and studio production videos."
+    },
+    {
+      "name": "Two Minute Papers",
+      "source": "https://www.youtube.com/@TwoMinutePapers",
+      "channel_id": "UCbfYPyITQ-7l4upoX8nvctg",
+      "category": "AI Research",
+      "color": "#06b6d4",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "Latest breakthroughs in generative AI and graphics."
+    },
+    {
+      "name": "StudioBinder",
+      "source": "https://www.youtube.com/@StudioBinder",
+      "channel_id": "UCUFoQUaVRt3MVFxqwPUMLCQ",
+      "category": "Filmmaking",
+      "color": "#10b981",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "Directing, cinematography, and storytelling essays."
+    },
+    {
+      "name": "Kurzgesagt",
+      "source": "https://www.youtube.com/@kurzgesagt",
+      "channel_id": "UCsXVk37bltHxD1rDPwtNM8Q",
+      "category": "Animation",
+      "color": "#3b82f6",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "High-craft motion design and animated storytelling."
+    },
+    {
+      "name": "Lofi Girl",
+      "source": "https://www.youtube.com/@LofiGirl",
+      "channel_id": "UCSJ4gkVC6NrvII8umztf0Ow",
+      "category": "Music",
+      "color": "#ec4899",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "Chill beats, ambient soundtracks, and music releases."
+    },
+    {
+      "name": "COLORS",
+      "source": "https://www.youtube.com/@COLORS",
+      "channel_id": "UCTiOxjxmB4RRdbGinK43LrA",
+      "category": "Music",
+      "color": "#f43f5e",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "Minimalist studio music sessions and artist features."
+    },
+    {
+      "name": "NPR Music",
+      "source": "https://www.youtube.com/@nprmusic",
+      "channel_id": "UC4eYXhJI4-7wSWc8UNRwD4A",
+      "category": "Live Music",
+      "color": "#14b8a6",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "Tiny Desk concerts and live studio performances."
+    },
+    {
+      "name": "MUBI",
+      "source": "https://www.youtube.com/@mubi",
+      "channel_id": "UCb6-VM5UQ4Czj_d3m9EPGfg",
+      "category": "Cinema",
+      "color": "#6366f1",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "Independent cinema trailers and film essays."
+    },
+    {
+      "name": "A24",
+      "source": "https://www.youtube.com/@A24",
+      "channel_id": "UCuPivVjnfNo4mb3Oog_frZg",
+      "category": "Cinema",
+      "color": "#e5e7eb",
+      "enabled": true,
+      "destinations": ["discord", "telegram"],
+      "notes": "Film trailers, soundtracks, and behind-the-scenes."
+    }
+  ]
+}

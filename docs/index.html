@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moon Studio — Release Bot Status</title>
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #11131b;
+      --surface-2: #171a24;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --dim: #6b7280;
+      --violet: #8b5cf6;
+      --amber: #f59e0b;
+      --pink: #ec4899;
+      --red: #ef4444;
+      --green: #10b981;
+      --discord-bg: #2b2d31;
+      --discord-card: #1e1f22;
+      --tg-bg: #0e1621;
+      --tg-card: #182533;
+      --tg-btn: rgba(255, 255, 255, 0.1);
+      --radius: 14px;
+      --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(900px 420px at 12% -10%, rgba(139, 92, 246, 0.14), transparent 60%),
+        radial-gradient(760px 380px at 92% -6%, rgba(245, 158, 11, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(245, 158, 11, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .status-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dim);
+    }
+    .pill.live { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3); }
+    .pill.live .dot { background: var(--green); box-shadow: 0 0 8px rgba(16, 185, 129, 0.8); }
+    .pill.dry-run { color: #fcd34d; border-color: rgba(245, 158, 11, 0.32); }
+    .pill.dry-run .dot { background: var(--amber); }
+
+    .mono { font-family: var(--mono); }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stat-sub {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--dim);
+    }
+    .dest-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .dest-chip.off { opacity: 0.4; }
+    .dest-chip.discord { border-color: rgba(88, 101, 242, 0.5); color: #b9c1ff; }
+    .dest-chip.telegram { border-color: rgba(42, 171, 238, 0.45); color: #9be0ff; }
+
+    /* Section Headings */
+    .section {
+      margin-top: 26px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #e5e7eb;
+    }
+    .section-head .hint {
+      font-size: 0.8rem;
+      color: var(--dim);
+    }
+
+    /* Preview Toggle */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .segmented button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .segmented button.active {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--text);
+    }
+
+    /* Live Card Previews */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .preview-grid.single {
+      grid-template-columns: minmax(0, 620px);
+    }
+    .preview-shell {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid var(--border);
+    }
+    .preview-body-discord {
+      background: var(--discord-bg);
+      padding: 18px;
+    }
+    .dc-msg {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .dc-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #6d28d9, #f59e0b);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .dc-content { flex: 1; min-width: 0; }
+    .dc-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .dc-user { font-size: 0.9rem; font-weight: 600; color: #f2f3f5; }
+    .dc-app-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      background: #5865f2;
+      color: #fff;
+      padding: 1px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+    .dc-time { font-size: 0.7rem; color: #949ba4; }
+    .dc-embed {
+      background: var(--discord-card);
+      border-left: 4px solid var(--violet);
+      border-radius: 4px;
+      padding: 12px 14px;
+      max-width: 460px;
+    }
+    .dc-author {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #dbdee1;
+      margin-bottom: 4px;
+    }
+    .dc-title {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 650;
+      color: #00a8fc;
+      margin-bottom: 6px;
+    }
+    .dc-title:hover { text-decoration: underline; }
+    .dc-desc {
+      font-size: 0.84rem;
+      color: #dbdee1;
+      margin-bottom: 10px;
+    }
+    .dc-fields {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .dc-field-name {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #f2f3f5;
+      margin-bottom: 1px;
+    }
+    .dc-field-val {
+      font-size: 0.78rem;
+      color: #dbdee1;
+    }
+    .dc-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #111;
+    }
+    .dc-footer {
+      margin-top: 8px;
+      font-size: 0.7rem;
+      color: #949ba4;
+    }
+
+    /* Telegram Card */
+    .preview-body-tg {
+      background:
+        radial-gradient(400px 200px at 80% 0%, rgba(42, 171, 238, 0.12), transparent 70%),
+        var(--tg-bg);
+      padding: 18px;
+    }
+    .tg-card {
+      max-width: 390px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--tg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .tg-photo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #091018;
+    }
+    .tg-body {
+      padding: 11px 13px 10px;
+      font-size: 0.84rem;
+      color: #e9f2f9;
+    }
+    .tg-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #f3f7fa;
+    }
+    .tg-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .tg-meta {
+      font-size: 0.76rem;
+      font-style: italic;
+      color: #8ca4b8;
+      margin-bottom: 8px;
+    }
+    .tg-caption {
+      font-size: 0.82rem;
+      color: #d7e6f2;
+      margin-bottom: 8px;
+    }
+    .tg-link {
+      color: #5eb5f7;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .tg-time {
+      text-align: right;
+      font-size: 0.68rem;
+      color: #6f889e;
+      margin-top: 2px;
+    }
+    .tg-buttons {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 4px;
+      margin-top: 6px;
+      max-width: 390px;
+    }
+    .tg-btn {
+      background: var(--tg-btn);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 7px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e6f2fb;
+      transition: background 0.15s ease;
+    }
+    .tg-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Two-column lower layout */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Channel rows */
+    .channel-item {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .channel-item:last-child { border-bottom: 0; }
+    .channel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .channel-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .color-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .channel-cat {
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .channel-meta {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--dim);
+      gap: 8px;
+    }
+    .ch-err {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.1);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    /* Releases Feed */
+    .release-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 14px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .release-row:last-child { border-bottom: 0; }
+    .release-row:hover { background: rgba(255, 255, 255, 0.03); }
+    .release-row.selected {
+      background: rgba(139, 92, 246, 0.10);
+      box-shadow: inset 3px 0 0 var(--violet);
+    }
+    .row-thumb-wrap {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #0c0e14;
+    }
+    .row-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .row-dur {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      background: rgba(0, 0, 0, 0.82);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: var(--mono);
+    }
+    .row-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .row-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .row-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.67rem;
+      font-weight: 650;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.video { color: #c4b5fd; border-color: rgba(139, 92, 246, 0.35); background: rgba(139, 92, 246, 0.12); }
+    .badge.short { color: #f9a8d4; border-color: rgba(236, 72, 153, 0.35); background: rgba(236, 72, 153, 0.12); }
+    .badge.premiere { color: #fcd34d; border-color: rgba(245, 158, 11, 0.38); background: rgba(245, 158, 11, 0.12); }
+    .badge.live { color: #fca5a5; border-color: rgba(239, 68, 68, 0.38); background: rgba(239, 68, 68, 0.12); }
+    .badge.sent { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .badge.preview { color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .badge.failed { color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+
+    .empty {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .empty code {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: #e5e7eb;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .preview-grid { grid-template-columns: 1fr; }
+      .lower-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: 1fr; }
+      .release-row { grid-template-columns: 92px minmax(0, 1fr); gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="url(#moonGrad)" />
+            <defs>
+              <linearGradient id="moonGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#c4b5fd" />
+                <stop offset="1" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 id="studio-name">Moon Studio</h1>
+          <p id="studio-tagline">YouTube Release Bot • Discord &amp; Telegram</p>
+        </div>
+      </div>
+      <div class="status-meta">
+        <span id="mode-pill" class="pill"><span class="dot"></span><span id="mode-text">Loading</span></span>
+        <span id="last-run-pill" class="pill mono">Last run: —</span>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Bot metrics">
+      <div class="stat-card">
+        <div class="stat-label">Channels Tracked</div>
+        <div class="stat-value" id="stat-channels">—</div>
+        <div class="stat-sub" id="stat-channels-sub">YouTube RSS • no API quota</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Releases Logged</div>
+        <div class="stat-value" id="stat-posts">—</div>
+        <div class="stat-sub" id="stat-posts-sub">Deduplicated via state.json</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Destinations</div>
+        <div class="stat-value" id="stat-dests">
+          <span class="dest-chip discord off">Discord</span>
+          <span class="dest-chip telegram off">Telegram</span>
+        </div>
+        <div class="stat-sub">Auto-enabled when secrets are set</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Caption Engine</div>
+        <div class="stat-value" id="stat-llm" style="font-size:1.15rem;">Description</div>
+        <div class="stat-sub">Optional Gemini / OpenAI blurbs</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Live Message Preview</h2>
+          <span class="hint">Click any release below to inspect the exact Discord &amp; Telegram cards</span>
+        </div>
+        <div class="segmented" role="tablist" aria-label="Preview destination">
+          <button type="button" data-view="both" class="active">Both</button>
+          <button type="button" data-view="discord">Discord</button>
+          <button type="button" data-view="telegram">Telegram</button>
+        </div>
+      </div>
+      <div id="preview-area" class="preview-grid"></div>
+    </section>
+
+    <section class="lower-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Tracked Channels</h2>
+          <span class="mono" style="font-size:0.74rem;color:var(--dim);" id="channel-count-badge">0</span>
+        </div>
+        <div id="channels-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recent Releases</h2>
+          <div class="segmented" id="type-filters" role="tablist" aria-label="Filter releases">
+            <button type="button" data-filter="all" class="active">All</button>
+            <button type="button" data-filter="video">Video</button>
+            <button type="button" data-filter="short">Short</button>
+            <button type="button" data-filter="premiere">Premiere</button>
+          </div>
+        </div>
+        <div id="releases-list"></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Powered by Python stdlib + YouTube Atom RSS + GitHub Actions</span>
+      <span class="mono" id="snapshot-time">Snapshot: —</span>
+    </footer>
+  </div>
+
+  <!-- Optional local file:// fallback exported by bot/state.py -->
+  <script src="./status-data.js"></script>
+  <script>
+    (function () {
+      const TYPE_ICONS = { video: "🎬", short: "⚡", premiere: "🍿", live: "🔴" };
+      const TYPE_BADGES = { video: "NEW RELEASE", short: "SHORT", premiere: "PREMIERE", live: "LIVE NOW" };
+      const TYPE_COLORS = { video: "#8b5cf6", short: "#ec4899", premiere: "#f59e0b", live: "#ef4444" };
+
+      let data = null;
+      let selectedId = null;
+      let previewMode = "both";
+      let typeFilter = "all";
+
+      function esc(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function relativeTime(iso) {
+        if (!iso) return "—";
+        const ms = Date.now() - Date.parse(iso);
+        if (Number.isNaN(ms)) return iso;
+        const mins = Math.floor(ms / 60000);
+        if (mins < 1) return "just now";
+        if (mins < 60) return mins + "m ago";
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return hrs + "h ago";
+        const days = Math.floor(hrs / 24);
+        if (days < 30) return days + "d ago";
+        return new Date(iso).toISOString().slice(0, 10);
+      }
+
+      function formatClock(iso) {
+        if (!iso) return "12:00";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "12:00";
+        return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function renderHeader() {
+        document.getElementById("studio-name").textContent = data.studio_name || "Moon Studio";
+        document.getElementById("studio-tagline").textContent =
+          (data.studio_tagline || "AI Film & Music Releases") + " • Release Bot";
+
+        const mode = (data.last_run_mode || "idle").toLowerCase();
+        const modePill = document.getElementById("mode-pill");
+        modePill.className = "pill " + (mode === "live" ? "live" : mode === "dry-run" ? "dry-run" : "");
+        document.getElementById("mode-text").textContent =
+          mode === "live" ? "Live Automation" : mode === "dry-run" ? "Dry-Run Preview" : "Ready";
+
+        document.getElementById("last-run-pill").textContent =
+          "Last run: " + relativeTime(data.last_run_at);
+        document.getElementById("snapshot-time").textContent =
+          "Snapshot: " + (data.generated_at ? data.generated_at.replace("T", " ").replace("Z", " UTC") : "—");
+      }
+
+      function renderStats() {
+        const stats = data.stats || {};
+        document.getElementById("stat-channels").textContent =
+          String(stats.channels_tracked ?? (data.channels || []).length);
+        document.getElementById("stat-posts").textContent =
+          String(stats.posts_logged ?? (data.posts || []).length);
+        document.getElementById("stat-posts-sub").textContent =
+          (stats.posts_sent || 0) > 0
+            ? stats.posts_sent + " delivered live"
+            : "Ready for live dispatch";
+
+        const active = new Set(data.active_destinations || []);
+        const destsEl = document.getElementById("stat-dests");
+        destsEl.innerHTML =
+          '<span class="dest-chip discord ' + (active.has("discord") ? "" : "off") + '">Discord</span>' +
+          '<span class="dest-chip telegram ' + (active.has("telegram") ? "" : "off") + '">Telegram</span>';
+
+        const llm = (data.llm_provider || "none").toLowerCase();
+        document.getElementById("stat-llm").textContent =
+          llm === "gemini" ? "Gemini AI" : llm === "openai" ? "OpenAI" : "Description";
+      }
+
+      function renderChannels() {
+        const list = data.channels || [];
+        document.getElementById("channel-count-badge").textContent = list.length + " total";
+        const el = document.getElementById("channels-list");
+        if (!list.length) {
+          el.innerHTML = '<div class="empty">No channels configured in <code>channels.json</code></div>';
+          return;
+        }
+        el.innerHTML = list.map((ch) => {
+          const status = ch.last_error
+            ? '<span style="color:#fca5a5;">Error</span>'
+            : ch.initialized
+              ? '<span style="color:#6ee7b7;">Synced • ' + (ch.seen_count || 0) + ' seen</span>'
+              : '<span>Preview ready</span>';
+          const href = ch.channel_id
+            ? "https://www.youtube.com/channel/" + encodeURIComponent(ch.channel_id)
+            : ch.source || "#";
+          return (
+            '<div class="channel-item">' +
+              '<div class="channel-top">' +
+                '<a class="channel-name" href="' + esc(href) + '" target="_blank" rel="noopener">' +
+                  '<span class="color-dot" style="background:' + esc(ch.color || "#8b5cf6") + ';"></span>' +
+                  '<span>' + esc(ch.name) + '</span>' +
+                '</a>' +
+                '<span class="channel-cat">' + esc(ch.category || "Release") + '</span>' +
+              '</div>' +
+              '<div class="channel-meta">' +
+                '<span>' + status + '</span>' +
+                '<span>' + esc((ch.destinations || []).join(" + ")) + '</span>' +
+              '</div>' +
+              (ch.last_error ? '<div class="ch-err">' + esc(ch.last_error) + '</div>' : "") +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderPreviews() {
+        const posts = data.posts || [];
+        const container = document.getElementById("preview-area");
+        if (!posts.length) {
+          container.className = "preview-grid single";
+          container.innerHTML =
+            '<div class="panel"><div class="empty">' +
+            'No releases logged yet. Run a dry-run preview to populate this dashboard:<br/>' +
+            '<code>python -m bot.main --dry-run --write-status</code>' +
+            '</div></div>';
+          return;
+        }
+        const post = posts.find((p) => p.video_id === selectedId) || posts[0];
+        selectedId = post.video_id;
+
+        const rtype = post.release_type || "video";
+        const icon = TYPE_ICONS[rtype] || "🎬";
+        const badge = TYPE_BADGES[rtype] || "NEW RELEASE";
+        const label = post.release_type_label || (rtype === "short" ? "YouTube Short" : "New Release");
+        const accent = post.color || TYPE_COLORS[rtype] || "#8b5cf6";
+        const studioName = data.studio_name || "Moon Studio";
+        const initials = studioName.split(/\s+/).map((w) => w[0] || "").join("").slice(0, 2).toUpperCase() || "MS";
+        const chUrl = post.channel_id ? "https://www.youtube.com/channel/" + encodeURIComponent(post.channel_id) : "#";
+        const thumb = post.thumbnail_url || ("https://i.ytimg.com/vi/" + encodeURIComponent(post.video_id) + "/hqdefault.jpg");
+        const metaParts = [post.channel_name, post.category, post.duration_formatted].filter(Boolean);
+
+        const discordCard =
+          '<div class="preview-shell">' +
+            '<div class="preview-bar"><span>Discord Webhook Embed</span><span class="mono">#releases</span></div>' +
+            '<div class="preview-body-discord">' +
+              '<div class="dc-msg">' +
+                '<div class="dc-avatar">' + esc(initials) + '</div>' +
+                '<div class="dc-content">' +
+                  '<div class="dc-header">' +
+                    '<span class="dc-user">' + esc(studioName) + ' Releases</span>' +
+                    '<span class="dc-app-tag">APP</span>' +
+                    '<span class="dc-time">' + esc(relativeTime(post.published_at || post.posted_at)) + '</span>' +
+                  '</div>' +
+                  '<div class="dc-embed" style="border-left-color:' + esc(accent) + ';">' +
+                    '<div class="dc-author">' + esc(post.channel_name) + '  •  ' + esc(badge) + '</div>' +
+                    '<a class="dc-title" href="' + esc(post.url) + '" target="_blank" rel="noopener">' + esc(post.title) + '</a>' +
+                    '<div class="dc-desc">' + esc(post.caption || "Out now on YouTube.") + '</div>' +
+                    '<div class="dc-fields">' +
+                      '<div><div class="dc-field-name">Format</div><div class="dc-field-val">' + esc(icon + " " + label) + '</div></div>' +
+                      '<div><div class="dc-field-name">Category</div><div class="dc-field-val">' + esc(post.category || "Release") + '</div></div>' +
+                      '<div><div class="dc-field-name">Duration</div><div class="dc-field-val">' + esc(post.duration_formatted || "—") + '</div></div>' +
+                    '</div>' +
+                    '<img class="dc-thumb" src="' + esc(thumb) + '" alt="' + esc(post.title) + '" loading="lazy" />' +
+                    '<div class="dc-footer">' + esc(studioName) + ' • Release Bot</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        const tgCard =
+          '<div class="preview-shell">' +
+            '<div class="preview-bar"><span>Telegram Photo Card</span><span class="mono">Bot API</span></div>' +
+            '<div class="preview-body-tg">' +
+              '<div class="tg-card">' +
+                '<img class="tg-photo" src="' + esc(thumb) + '" alt="' + esc(post.title) + '" loading="lazy" />' +
+                '<div class="tg-body">' +
+                  '<div class="tg-badge">' + esc(icon + " " + badge) + ' — ' + esc(studioName) + '</div>' +
+                  '<div class="tg-title">' + esc(post.title) + '</div>' +
+                  '<div class="tg-meta">' + esc(metaParts.join(" • ")) + '</div>' +
+                  '<div class="tg-caption">' + esc(post.caption || "Out now on YouTube.") + '</div>' +
+                  '<a class="tg-link" href="' + esc(post.url) + '" target="_blank" rel="noopener">Watch on YouTube →</a>' +
+                  '<div class="tg-time">' + esc(formatClock(post.published_at || post.posted_at)) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tg-buttons">' +
+                '<a class="tg-btn" href="' + esc(post.url) + '" target="_blank" rel="noopener">▶ Watch on YouTube</a>' +
+                '<a class="tg-btn" href="' + esc(chUrl) + '" target="_blank" rel="noopener">Channel</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        if (previewMode === "discord") {
+          container.className = "preview-grid single";
+          container.innerHTML = discordCard;
+        } else if (previewMode === "telegram") {
+          container.className = "preview-grid single";
+          container.innerHTML = tgCard;
+        } else {
+          container.className = "preview-grid";
+          container.innerHTML = discordCard + tgCard;
+        }
+      }
+
+      function renderReleases() {
+        const allPosts = data.posts || [];
+        const filtered = typeFilter === "all"
+          ? allPosts
+          : allPosts.filter((p) => (p.release_type || "video") === typeFilter);
+        const el = document.getElementById("releases-list");
+        if (!filtered.length) {
+          el.innerHTML = '<div class="empty">No matching releases for this filter yet.</div>';
+          return;
+        }
+        el.innerHTML = filtered.map((p) => {
+          const rtype = p.release_type || "video";
+          const thumb = p.thumbnail_url || ("https://i.ytimg.com/vi/" + encodeURIComponent(p.video_id) + "/hqdefault.jpg");
+          const deliveries = p.deliveries || {};
+          const destBadges = Object.keys(deliveries).map((k) => {
+            const st = deliveries[k];
+            const mark = st === "sent" ? "✓" : st === "preview" ? "•" : "!";
+            return '<span class="badge ' + esc(st) + '">' + esc(k + " " + mark) + '</span>';
+          }).join("");
+          const captionBadge = p.caption_source && p.caption_source !== "description"
+            ? '<span class="badge">' + esc(p.caption_source + " caption") + '</span>'
+            : "";
+          return (
+            '<div class="release-row ' + (p.video_id === selectedId ? "selected" : "") + '" data-id="' + esc(p.video_id) + '">' +
+              '<div class="row-thumb-wrap">' +
+                '<img class="row-thumb" src="' + esc(thumb) + '" alt="" loading="lazy" />' +
+                (p.duration_formatted ? '<span class="row-dur">' + esc(p.duration_formatted) + '</span>' : "") +
+              '</div>' +
+              '<div>' +
+                '<div class="row-title">' + esc(p.title) + '</div>' +
+                '<div class="row-sub">' +
+                  '<span>' + esc(p.channel_name) + '</span>' +
+                  '<span>•</span>' +
+                  '<span>' + esc(relativeTime(p.published_at || p.posted_at)) + '</span>' +
+                '</div>' +
+                '<div class="row-badges">' +
+                  '<span class="badge ' + esc(rtype) + '">' + esc(p.release_type_label || rtype) + '</span>' +
+                  captionBadge +
+                  destBadges +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        el.querySelectorAll(".release-row").forEach((row) => {
+          row.addEventListener("click", () => {
+            selectedId = row.getAttribute("data-id");
+            renderPreviews();
+            renderReleases();
+          });
+        });
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderStats();
+        renderChannels();
+        renderPreviews();
+        renderReleases();
+      }
+
+      document.querySelectorAll('[data-view]').forEach((btn) => {
+        btn.addEventListener("click", () => {
+          previewMode = btn.getAttribute("data-view");
+          document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle("active", b === btn));
+          renderPreviews();
+        });
+      });
+
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener("click", () => {
+          typeFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle("active", b === btn));
+          renderReleases();
+        });
+      });
+
+      async function boot() {
+        try {
+          const res = await fetch("./status.json", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          data = await res.json();
+        } catch (_err) {
+          data = window.__STUDIO_STATUS__ || {
+            studio_name: "Moon Studio",
+            studio_tagline: "AI Film & Music Releases",
+            last_run_mode: "idle",
+            active_destinations: [],
+            llm_provider: "none",
+            stats: { channels_tracked: 0, posts_logged: 0, posts_sent: 0 },
+            channels: [],
+            posts: [],
+          };
+        }
+        renderAll();
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

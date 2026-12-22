@@ -1,0 +1,105 @@
+name: Release Bot
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only (do not post to Discord/Telegram)"
+        required: false
+        type: boolean
+        default: false
+      send_latest:
+        description: "Force-post the newest upload from each channel (great for testing)"
+        required: false
+        type: boolean
+        default: false
+      channel:
+        description: "Optional channel name or UC... ID filter"
+        required: false
+        type: string
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "bot/**"
+      - "tests/**"
+      - "channels.json"
+      - ".github/workflows/release-bot.yml"
+  pull_request:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-bot
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Validate & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate channels.json
+        run: python -m bot.main --validate-config
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+  run-bot:
+    name: Check YouTube & Post Releases
+    needs: test
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run release bot
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_MENTION: ${{ secrets.DISCORD_MENTION }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_SEND_LATEST: ${{ inputs.send_latest }}
+          INPUT_CHANNEL: ${{ inputs.channel }}
+        run: |
+          args=()
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            args+=(--dry-run --write-status)
+          fi
+          if [ "$INPUT_SEND_LATEST" = "true" ]; then
+            args+=(--send-latest)
+          fi
+          if [ -n "$INPUT_CHANNEL" ]; then
+            args+=(--channel "$INPUT_CHANNEL")
+          fi
+          python -m bot.main "${args[@]}"
+
+      - name: Commit updated state & dashboard snapshot
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.json docs/status.json docs/status-data.js
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(bot): update release state [skip ci]"
+          git push

@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "last_run_at": "2026-12-22T10:29:53Z",
+  "last_run_mode": "live",
+  "channels": {
+    "UCz75RVbH8q2jdBJ4SnwuZZQ": {
+      "name": "Blender Studio",
+      "channel_id": "UCz75RVbH8q2jdBJ4SnwuZZQ",
+      "source": "https://www.youtube.com/@BlenderStudio",
+      "category": "Short Film",
+      "color": "#f59e0b",
+      "enabled": true,
+      "initialized": true,
+      "last_checked_at": "2026-12-22T10:29:53Z",
+      "last_error": "",
+      "seen_video_ids": [
+        "Q1fMMYyt0I4",
+        "t3_O2dahOqw",
+        "WPSSn367NIA",
+        "Qqmj29bOcLA",
+        "3uAgXsCysUk",
+        "6dBlxB1pBa8",
+        "cQCznrRC9L0",
+        "TjGwnrRI820",
+        "szHQJM4N6s4",
+        "yTQJ8duzcH0",
+        "21VNDhYRoIs",
+        "d1cjv4So_Ys",
+        "p59IPsbyJ_k",
+        "S9K0c4mFcq8",
+        "SZ3PLC6Q8Ao"
+      ]
+    },
+    "UCTMt7iMWa7jy0fNXIktwyLA": {
+      "name": "Omeleto",
+      "channel_id": "UCTMt7iMWa7jy0fNXIktwyLA",
+      "source": "https://www.youtube.com/@Omeleto",
+      "category": "Cinema",
+      "color": "#8b5cf6",
+      "enabled": true,
+      "initialized": true,
+      "last_checked_at": "2026-12-22T10:29:53Z",
+      "last_error": "",
+      "seen_video_ids": [
+        "qzxrKOZRT4U",
+        "Xp5V6Kv4H1M",
+        "mql0sdCBdtk",
+        "9NGjwsmUgfQ",
+        "4NeaQnHMTkY",
+        "2iEThTVkHVA",
+        "rDNHVdBUuv0",
+        "4LErEwvrKpY",
+        "Z1-GAcAPDsU",
+        "uirTO_tyJuw",
+        "K5hDcbO-s5w",
+        "CV8Tdfjr5cs",
+        "jX8jTO4ZVi0",
+        "VS05WSeG-KY",
+        "7L1GYeRdjI0"
+      ]
+    }
+  },
+  "posts": [
+    {
+      "video_id": "SZ3PLC6Q8Ao",
+      "channel_id": "UCz75RVbH8q2jdBJ4SnwuZZQ",
+      "channel_name": "Blender Studio",
+      "title": "Cowboi: Production Progress Report",
+      "url": "https://www.youtube.com/shorts/SZ3PLC6Q8Ao",
+      "thumbnail_url": "https://i4.ytimg.com/vi/SZ3PLC6Q8Ao/hqdefault.jpg",
+      "published_at": "2026-12-21T15:42:34+00:00",
+      "posted_at": "2026-12-22T10:29:56Z",
+      "release_type": "short",
+      "release_type_label": "YouTube Short",
+      "duration_formatted": "0:31",
+      "category": "Short Film",
+      "color": "#f59e0b",
+      "caption": "Production of 'Cowboi', the 18th Blender Open Movie, is in full swing! 🤠 For a detailed behind-the-scenes look, check out the weekly production logs on studio.blender.org. #b3d #blenderstudio #openmovie",
+      "caption_source": "description",
+      "deliveries": {
+        "discord": "sent",
+        "telegram": "sent"
+      }
+    },
+    {
+      "video_id": "7L1GYeRdjI0",
+      "channel_id": "UCTMt7iMWa7jy0fNXIktwyLA",
+      "channel_name": "Omeleto",
+      "title": "THE CALL | Omeleto",
+      "url": "https://www.youtube.com/watch?v=7L1GYeRdjI0",
+      "thumbnail_url": "https://i4.ytimg.com/vi/7L1GYeRdjI0/hqdefault.jpg",
+      "published_at": "2026-12-21T05:05:55+00:00",
+      "posted_at": "2026-12-22T10:29:59Z",
+      "release_type": "video",
+      "release_type_label": "New Release",
+      "duration_formatted": "7:56",
+      "category": "Cinema",
+      "color": "#8b5cf6",
+      "caption": "A woman auditions. Adie is a young actress auditioning for a musical, and she's just given a great performance for the casting director, the director, and the piece's composer, Henry. All seems to be going well, but when Adie begins…",
+      "caption_source": "description",
+      "deliveries": {
+        "discord": "sent",
+        "telegram": "sent"
+      }
+    }
+  ]
+}
