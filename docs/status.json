@@ -1,8 +1,8 @@
 {
   "studio_name": "Moon Studio",
   "studio_tagline": "AI Film & Music Releases",
-  "generated_at": "2026-12-23T02:44:54Z",
-  "last_run_at": "2026-12-23T02:44:51Z",
+  "generated_at": "2026-12-23T09:09:55Z",
+  "last_run_at": "2026-12-23T09:09:49Z",
   "last_run_mode": "live",
   "active_destinations": [],
   "llm_provider": "none",
@@ -26,7 +26,7 @@
       ],
       "notes": "Open-source animated shorts and production breakdowns.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -43,7 +43,7 @@
       ],
       "notes": "Award-winning short films.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -60,7 +60,7 @@
       ],
       "notes": "Sci-fi short films and future worlds.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -77,7 +77,7 @@
       ],
       "notes": "Curated horror and thriller short films.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -94,7 +94,7 @@
       ],
       "notes": "CGI animated short films and VFX reels.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -111,7 +111,7 @@
       ],
       "notes": "AI filmmaking tools, showcases, and releases.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -128,7 +128,7 @@
       ],
       "notes": "VFX breakdowns and studio production videos.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -145,7 +145,7 @@
       ],
       "notes": "Latest breakthroughs in generative AI and graphics.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -162,7 +162,7 @@
       ],
       "notes": "Directing, cinematography, and storytelling essays.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -179,7 +179,7 @@
       ],
       "notes": "High-craft motion design and animated storytelling.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -196,7 +196,7 @@
       ],
       "notes": "Chill beats, ambient soundtracks, and music releases.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -213,7 +213,7 @@
       ],
       "notes": "Minimalist studio music sessions and artist features.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 3
     },
@@ -230,7 +230,7 @@
       ],
       "notes": "Tiny Desk concerts and live studio performances.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -247,7 +247,7 @@
       ],
       "notes": "Independent cinema trailers and film essays.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     },
@@ -264,7 +264,7 @@
       ],
       "notes": "Film trailers, soundtracks, and behind-the-scenes.",
       "initialized": true,
-      "last_checked_at": "2026-12-23T02:44:51Z",
+      "last_checked_at": "2026-12-23T09:09:49Z",
       "last_error": "",
       "seen_count": 15
     }
